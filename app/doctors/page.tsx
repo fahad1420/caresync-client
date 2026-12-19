@@ -1,0 +1,12 @@
+﻿'use client'
+import {useSearchParams} from 'next/navigation'
+import {Suspense} from 'react'
+import {Cards} from '../cards'
+import {Load} from '../api'
+function Results(){
+const params=useSearchParams(),p=Object.fromEntries(params),query=new URLSearchParams(params)
+for(const [k,v] of params)if(!v)query.delete(k)
+return <section className="stack"><h1>Find specialists</h1><p>Synthetic demo directory · Fees in BDT</p>
+<details className="card" open><summary>Search and filters</summary><form className="tiles mt-4">{['search','department','city','min','max'].map((k,i)=><label key={k}>{['Name or condition','Department','City','Minimum fee','Maximum fee'][i]}<input type={i>2?'number':'text'} min="0" name={k} defaultValue={p[k]}/></label>)}<label>Consultation<select name="mode" defaultValue={p.mode}><option value="">Any mode</option><option>Online</option><option>In person</option></select></label><label>Sort by<select name="sort" defaultValue={p.sort}><option value="rating">Rating</option><option value="fee">Lowest fee</option><option value="highest">Highest fee</option></select></label><div className="row"><button>Apply filters</button><a href="/doctors">Reset</a></div></form></details>
+<Load path={'doctors?'+query}>{v=><><b>{v.total} specialists</b><Cards items={v.items}/><div className="row">{[v.page-1,v.page+1].filter(n=>n>0&&(n-1)*v.limit<v.total).map(n=><a key={n} href={'?'+new URLSearchParams({...p,page:String(n)})}>Page {n}</a>)}</div></>}</Load></section>}
+export default function Page(){return <Suspense><Results/></Suspense>}
