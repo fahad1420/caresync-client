@@ -9,7 +9,8 @@
     "dev": "next dev",
     "start": "next start",
     "lint": "eslint app",
-    "pretest": "node test-build.mjs"
+    "pretest": "node test-build.mjs",
+    "verify:deployment": "node check-deployment.mjs"
   },
   "keywords": [],
   "author": "",

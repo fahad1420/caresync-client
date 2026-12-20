@@ -6,3 +6,9 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 .next-test/
+.vercel/
+*.pem
+*.key
+*.pfx
+*.log
+.npmrc
