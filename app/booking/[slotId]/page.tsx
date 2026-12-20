@@ -19,11 +19,11 @@ export default function Page() {
                   {date(s.start)} · {s.mode} · ৳{s.fee}
                 </p>
                 <p>
-                  Sandbox only. Add a phone in profile first. Pending visits
+                  Stripe test mode. Use test cards only. Unpaid reservations
                   expire after ten minutes.
                 </p>
                 <Form
-                  label="Reserve & continue to payment"
+                  label="Reserve & continue to Stripe"
                   submit={async (d) => {
                     const b = await api("appointments", { ...d, slot: s.id });
                     try {

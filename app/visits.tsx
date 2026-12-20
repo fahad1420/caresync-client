@@ -2,6 +2,25 @@
 import { useState } from "react";
 import { Room } from "./room";
 import { Action, Load, date, Form, api } from "./api";
+function Audit({ id }: { id: string }) {
+  const [show, set] = useState(false);
+  return (
+    <details onToggle={(e) => set(e.currentTarget.open)}>
+      <summary>Stripe event history</summary>
+      {show && (
+        <Load path={"admin/stripe-events/" + id}>
+          {(rows) =>
+            rows.map((e: any) => (
+              <p key={e.id}>
+                {date(e.createdAt)} · {e.type} · {e.status} · {e.id}
+              </p>
+            ))
+          }
+        </Load>
+      )}
+    </details>
+  );
+}
 export function Visits({ role }: { role: string }) {
   const [open, setOpen] = useState("");
   return (
@@ -54,7 +73,7 @@ export function Visits({ role }: { role: string }) {
                   {b.status === "Pending" && role === "user" && (
                     <>
                       <Form
-                        label="Retry payment"
+                        label="Resume Stripe Checkout"
                         submit={async () =>
                           location.assign((await api("pay/" + b.id, {})).url)
                         }
@@ -134,7 +153,13 @@ export function Visits({ role }: { role: string }) {
             {(list) =>
               list.map((p: any) => (
                 <div className="card" key={p.id}>
-                  {p.id} · BDT {p.amount} · {p.status}{" "}
+                  {p.id} · BDT {p.amount} · {p.status}
+                  <p>
+                    {date(p.createdAt)} · {p.provider || "Booking"} {p.gateway}
+                  </p>
+                  {role === "admin" && p.provider === "Stripe" && (
+                    <Audit id={p.id} />
+                  )}{" "}
                   {p.status === "Verified" && role === "user" && (
                     <a href={"/api/pdf/invoice/" + p.id}>Download receipt</a>
                   )}

@@ -101,6 +101,23 @@ try {
   await p.getByText("View availability", { exact: false }).first().click();
   await p.getByText("Online ·", { exact: false }).first().click();
   await p.getByText("Review consultation").waitFor();
+  // Verify that browser return paths cannot settle or cancel an unpaid hold.
+  const hold = await p.request.post(process.env.WEB + "/api/appointments", {
+    headers: { origin: process.env.WEB },
+    data: { slot: new URL(p.url()).pathname.split("/").pop() },
+  });
+  assert.equal(hold.status(), 200);
+  const { id } = await hold.json();
+  await p.goto(process.env.WEB + "/payment/success?booking=" + id);
+  await p.getByText("Awaiting payment verification").waitFor();
+  assert.equal(await p.getByText("Download receipt").count(), 0);
+  await p.goto(process.env.WEB + "/payment/cancel?booking=" + id);
+  await p.getByText("Cancel reservation", { exact: true }).click();
+  await p.getByRole("dialog").getByText("Continue", { exact: true }).click();
+  await p.getByText("Your reservation was cancelled.").waitFor();
+  console.log(
+    "PASS Stripe return cannot verify payment, explicit cancellation releases reservation",
+  );
   await (
     await import("./video-test.mjs")
   ).videoTest(browser, p, password, client);
