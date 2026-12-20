@@ -54,6 +54,10 @@ function Links() {
 function Header() {
   const { data: u } = useData("me");
   useEffect(() => {
+    if (sessionStorage.getItem("signedOut")) {
+      sessionStorage.removeItem("signedOut");
+      toast.success("Signed out successfully");
+    }
     document.documentElement.classList.toggle(
       "dark",
       localStorage.theme === "dark",
@@ -84,15 +88,22 @@ function Header() {
           {u ? (
             <details name="navigation">
               <summary>
-                {u.avatar && (
+                {u.avatar ? (
                   <img
                     alt=""
                     src={u.avatar}
                     referrerPolicy="no-referrer"
                     className="inline size-8 rounded-full"
                   />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="inline-grid size-8 place-items-center rounded-full bg-[var(--tint)] text-[var(--accent)]"
+                  >
+                    {u.name.slice(0, 1).toUpperCase()}
+                  </span>
                 )}{" "}
-                {u.name} · {roles[u.role]}
+                {u.name} <small>{roles[u.role]}</small>
               </summary>
               <div className="card stack menu">
                 <a href={dashboard(u.role)}>Dashboard</a>
@@ -103,7 +114,10 @@ function Header() {
                 <button
                   onClick={() =>
                     api("logout", {})
-                      .then(() => location.assign("/"))
+                      .then(() => {
+                        sessionStorage.setItem("signedOut", "1");
+                        location.replace("/");
+                      })
                       .catch((e) => toast.error(e.message))
                   }
                 >

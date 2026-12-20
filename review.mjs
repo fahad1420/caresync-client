@@ -158,6 +158,13 @@ export async function review(browser, password, client) {
       if (role === "admin") {
         await page.getByText("Support tickets").click();
         await page.getByText(/Synthetic support check/).waitFor();
+        await page.locator("header details").first().locator("summary").click();
+        await page.getByRole("button", { name: "Logout" }).click();
+        await page.getByText("Signed out successfully").waitFor();
+        assert.equal(
+          (await page.request.get(origin + "/api/me")).status(),
+          401,
+        );
       }
     }
     for (const url of links) {

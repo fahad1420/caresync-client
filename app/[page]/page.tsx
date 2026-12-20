@@ -22,10 +22,36 @@ export default async function Page({
         <section>
           <h1>About CareSync</h1>
           <p>
-            CareSync lets you compare consultation fees, choose a time and keep
-            track of visits and receipts from one dashboard.
+            Our mission is to help people in Bangladesh compare fees and find a
+            suitable appointment before they travel. Our goal is to keep
+            in-person and video visits, notes and receipts together.
           </p>
           <div className="tiles mt-6">
+            <article className="card">
+              <h2>Clinical standards</h2>
+              <p>
+                Doctors submit registration details for administrator review.
+                Only approved profiles appear in search. AI suggestions cannot
+                diagnose a condition.
+              </p>
+            </article>
+            <article className="card">
+              <h2>Advisory team</h2>
+              <p>
+                In this simulation, specialists manage consultations and
+                administrators review applications. No external medical advisory
+                board endorses this project.
+              </p>
+            </article>
+            <article className="card">
+              <h2>Medical centers</h2>
+              <p>
+                Explore the sample centers in Dhaka and Sylhet. Listings
+                illustrate clinic bookings and do not represent actual
+                partnerships.
+              </p>
+              <a href="/clinics">Explore centers</a>
+            </article>
             <article className="card">
               <h2>Before a visit</h2>
               <p>

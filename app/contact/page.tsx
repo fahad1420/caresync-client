@@ -7,9 +7,19 @@ export default function Contact() {
       <div className="card stack">
         <h1 className="text-3xl">Contact support</h1>
         <p>
-          Demo inbox only. Use synthetic information. For emergencies call local
-          emergency services.
+          For booking or payment issues, send a demo ticket below. Use fictional
+          details only. CareSync has no staffed phone line.
         </p>
+        <aside>
+          <h2 className="text-xl">Bangladesh helplines</h2>
+          <p>
+            Emergency services: <a href="tel:999">999</a>
+            <br />
+            Government health advice: <a href="tel:16263">16263</a>
+          </p>
+          These public services are independent of CareSync. Do not call them to
+          test the demo.
+        </aside>
         <Form
           label="Send ticket"
           submit={async (d) => {

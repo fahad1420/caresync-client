@@ -29,6 +29,10 @@ export function Management({ id }: { id: string }) {
         <>
           <h2>Platform</h2>
           <p>
+            <b>Active appointments: {v.activeAppointments}</b> (confirmed or in
+            progress)
+          </p>
+          <p>
             {v.users.length} users · {v.doctors.length} doctors ·{" "}
             {v.doctors.filter((d: any) => d.active).length} verified ·{" "}
             {v.doctors.filter((d: any) => d.verification === "Pending").length}{" "}
