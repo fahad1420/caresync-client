@@ -1,16 +1,18 @@
-"use client";
+﻿"use client";
 import { Action, Load, Form, api, roles } from "./api";
 import { useState } from "react";
 function License({ id }: { id: string }) {
   const [open, set] = useState(false);
   return (
     <>
-      <button onClick={() => set(!open)}>Toggle license</button>
+      <button onClick={() => set(!open)}>
+        {open ? "Hide license" : "View license"}
+      </button>
       {open && (
         <Load path={"admin/license/" + id}>
           {(v) => (
             <img
-              className="max-w-xs"
+              className="w-full max-w-xs"
               alt="Private demo license"
               src={v.license}
             />
@@ -48,15 +50,21 @@ export function Management({ id }: { id: string }) {
                 {d.registration} · {d.qualifications} · {d.clinic}
               </p>
               <div className="row">
-                <License id={d.id} />
-                {["Approved", "Rejected"].map((action) => (
-                  <Action
-                    key={action}
-                    label={"Mark " + action}
-                    path="admin/manage"
-                    data={{ id: d.id, action }}
-                  />
-                ))}
+                {d.hasLicense ? (
+                  <>
+                    <License id={d.id} />
+                    {["Approved", "Rejected"].map((action) => (
+                      <Action
+                        key={action}
+                        label={"Mark " + action}
+                        path="admin/manage"
+                        data={{ id: d.id, action }}
+                      />
+                    ))}
+                  </>
+                ) : (
+                  <p>No license submitted</p>
+                )}
               </div>
             </details>
           ))}

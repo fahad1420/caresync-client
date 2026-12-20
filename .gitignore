@@ -12,3 +12,12 @@ next-env.d.ts
 *.pfx
 *.log
 .npmrc
+client_secret*.json
+credentials*.json
+service-account*.json
+*.p12
+*.har
+*.env
+*.env.*
+!.env.example
+review-output/

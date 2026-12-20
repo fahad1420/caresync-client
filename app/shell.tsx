@@ -54,6 +54,7 @@ function Header() {
                   <img
                     alt=""
                     src={u.avatar}
+                    referrerPolicy="no-referrer"
                     className="inline size-8 rounded-full"
                   />
                 )}{" "}
@@ -99,8 +100,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [client] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
       <Header />
-      <main className="wrap min-h-[65vh]">{children}</main>
+      <main id="content" tabIndex={-1} className="wrap min-h-[65vh]">
+        {children}
+      </main>
       <footer>
         <div className="wrap stack">
           {logo}

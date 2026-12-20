@@ -15,12 +15,16 @@ export default function Page() {
     <Private role={role === "patient" ? "user" : String(role)}>
       {(u) => (
         <section className="stack">
-          <small>{roles[u.role]} dashboard</small>
-          <h2>Welcome, {u.name}</h2>
-          <div className="row">
-            <a href="/profile">Profile settings</a>
-            <a href="#appointments">Appointments</a>
-            <a href="/doctors">Specialists</a>
+          <div className="dashboard-banner stack">
+            <div>
+              <small>{roles[u.role]} dashboard</small>
+            </div>
+            <h1>Welcome, {u.name}</h1>
+            <div className="row">
+              <a href="/profile">Profile settings</a>
+              <a href="#appointments">Appointments</a>
+              <a href="/doctors">Specialists</a>
+            </div>
           </div>
           {role !== "patient" && <Chart role={u.role} />}
           {role === "admin" && <Management id={u.id} />}

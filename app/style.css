@@ -260,3 +260,82 @@ header summary {
     margin-top: 24px;
   }
 }
+.skip {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  z-index: 50;
+  background: var(--panel);
+  padding: 12px;
+}
+.skip:focus {
+  top: 1rem;
+}
+[id] {
+  scroll-margin-top: 10rem;
+}
+.dashboard-banner {
+  background: var(--panel);
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+}
+.dashboard-banner h1 {
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  overflow-wrap: anywhere;
+}
+.dashboard-banner a {
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+header summary {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+header .menu {
+  max-height: 70dvh;
+  overflow: auto;
+}
+summary {
+  padding: 5px 0;
+}
+summary small {
+  display: inline-block;
+}
+label input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+textarea {
+  text-transform: none;
+  resize: vertical;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input,
+select,
+textarea {
+  border-color: #74889a;
+}
+.card:focus-within {
+  border-color: var(--accent);
+}
+@media (max-width: 520px) {
+  header summary {
+    max-width: 175px;
+  }
+  header .row {
+    gap: 8px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

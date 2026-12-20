@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section className="tiles">
       <div className="card stack">
-        <h2>Contact support</h2>
+        <h1 className="text-3xl">Contact support</h1>
         <p>
           Demo inbox only. Use synthetic information. For emergencies call local
           emergency services.
@@ -17,8 +17,8 @@ export default function Contact() {
             toast.success("Ticket saved");
           }}
         >
-          {["name", "email", "subject", "message"].map((k) => (
-            <label key={k}>
+          {["name", "email", "subject"].map((k) => (
+            <label key={k} className="capitalize">
               {k}
               <input
                 required
@@ -27,9 +27,21 @@ export default function Contact() {
               />
             </label>
           ))}
+          <label>
+            Message
+            <textarea
+              name="message"
+              required
+              minLength={3}
+              maxLength={2000}
+              rows={5}
+            />
+          </label>
         </Form>
       </div>
       <iframe
+        loading="lazy"
+        referrerPolicy="no-referrer"
         title="Dhaka city overview"
         className="w-full h-full min-h-80 rounded-xl"
         src="https://www.openstreetmap.org/export/embed.html?bbox=90.31,23.68,90.48,23.86"
