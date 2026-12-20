@@ -30,99 +30,105 @@ try {
     ],
     channel: process.env.BROWSER_CHANNEL || "msedge",
   });
-  const p = await browser.newPage();
-  p.setDefaultTimeout(7000);
-  const errors = [];
-  p.on("pageerror", (e) => errors.push(e.message));
-  for (const width of [375, 768, 1024, 1440]) {
-    await p.setViewportSize({ width, height: 900 });
-    for (const path of [
-      "/",
-      "/doctors",
-      "/login",
-      "/register",
-      "/ai-assistant",
-      "/departments",
-      "/clinics",
-      "/how-it-works",
-      "/about",
-    ]) {
-      await p.goto(process.env.WEB + path);
-      if (["/", "/doctors"].includes(path))
-        await p
-          .getByText("View availability", { exact: false })
-          .first()
-          .waitFor();
-      if (
-        process.env.CAPTURE_SCREENSHOTS &&
-        path === "/" &&
-        [375, 1440].includes(width)
-      )
-        await p.screenshot({ path: "screenshots/home-" + width + ".png" });
-      if (width === 375 && path === "/doctors") {
-        await p.getByRole("button", { name: "Search and filters" }).click();
-        await p.getByRole("dialog").getByLabel("City").fill("Dhaka");
-        await p.getByRole("dialog").getByText("Apply filters").click();
-        await p.waitForURL(/city=Dhaka/);
-        await p
-          .getByText("View availability", { exact: false })
-          .first()
-          .waitFor();
+  if (process.env.REVIEW_ONLY) {
+    await (await import("./review.mjs")).review(browser, password, client);
+  } else {
+    const p = await browser.newPage();
+    p.setDefaultTimeout(7000);
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    for (const width of [375, 768, 1024, 1440]) {
+      await p.setViewportSize({ width, height: 900 });
+      for (const path of [
+        "/",
+        "/doctors",
+        "/login",
+        "/register",
+        "/ai-assistant",
+        "/departments",
+        "/clinics",
+        "/how-it-works",
+        "/about",
+      ]) {
+        await p.goto(process.env.WEB + path);
+        if (["/", "/doctors"].includes(path))
+          await p
+            .getByText("View availability", { exact: false })
+            .first()
+            .waitFor();
+        if (
+          process.env.CAPTURE_SCREENSHOTS &&
+          path === "/" &&
+          [375, 1440].includes(width)
+        )
+          await p.screenshot({ path: "screenshots/home-" + width + ".png" });
+        if (width === 375 && path === "/doctors") {
+          await p.getByRole("button", { name: "Search and filters" }).click();
+          await p.getByRole("dialog").getByLabel("City").fill("Dhaka");
+          await p.getByRole("dialog").getByText("Apply filters").click();
+          await p.waitForURL(/city=Dhaka/);
+          await p
+            .getByText("View availability", { exact: false })
+            .first()
+            .waitFor();
+        }
+        assert.ok(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          path + width,
+        );
       }
-      assert.ok(
-        await p.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-        path + width,
-      );
+      console.log("viewport passed", width);
     }
-    console.log("viewport passed", width);
+    await p.goto(process.env.WEB + "/doctors");
+    await p.getByText("View availability", { exact: false }).first().click();
+    await p.locator('a[href^="/booking/"]').first().click();
+    const booking = p.url();
+    await p.getByText("Sign in to continue", { exact: false }).click();
+    await p.waitForURL("**/login?**");
+    await p.waitForTimeout(400);
+    await p.getByLabel("Toggle theme").click();
+    await p.getByLabel("Email").fill("patient@caresync.com");
+    await p.getByLabel("Password").fill(password);
+    await p.getByRole("button", { name: "Sign in" }).click();
+    await p.waitForURL(booking);
+    await p.getByText("Review consultation").waitFor();
+    await p.goto(process.env.WEB + "/dashboard/patient");
+    await p.reload();
+    await p.getByText("Welcome, Demo Patient").waitFor();
+    assert.ok(
+      await p.evaluate(() =>
+        document.documentElement.classList.contains("dark"),
+      ),
+    );
+    await p.goto(process.env.WEB + "/doctors");
+    await p.getByText("View availability", { exact: false }).first().click();
+    await p.getByText("Online ·", { exact: false }).first().click();
+    await p.getByText("Review consultation").waitFor();
+    // Verify that browser return paths cannot settle or cancel an unpaid hold.
+    const hold = await p.request.post(process.env.WEB + "/api/appointments", {
+      headers: { origin: process.env.WEB },
+      data: { slot: new URL(p.url()).pathname.split("/").pop() },
+    });
+    assert.equal(hold.status(), 200);
+    const { id } = await hold.json();
+    await p.goto(process.env.WEB + "/payment/success?booking=" + id);
+    await p.getByText("Awaiting payment verification").waitFor();
+    assert.equal(await p.getByText("Download receipt").count(), 0);
+    await p.goto(process.env.WEB + "/payment/cancel?booking=" + id);
+    await p.getByText("Cancel reservation", { exact: true }).click();
+    await p.getByRole("dialog").getByText("Continue", { exact: true }).click();
+    await p.getByText("Your reservation was cancelled.").waitFor();
+    console.log(
+      "PASS Stripe return cannot verify payment, explicit cancellation releases reservation",
+    );
+    await (
+      await import("./video-test.mjs")
+    ).videoTest(browser, p, password, client);
+    assert.deepEqual(errors, []);
+    console.log("session and theme passed");
   }
-  await p.goto(process.env.WEB + "/doctors");
-  await p.getByText("View availability", { exact: false }).first().click();
-  await p.locator('a[href^="/booking/"]').first().click();
-  const booking = p.url();
-  await p.getByText("Sign in to continue", { exact: false }).click();
-  await p.waitForURL("**/login?**");
-  await p.waitForTimeout(400);
-  await p.getByLabel("Toggle theme").click();
-  await p.getByLabel("Email").fill("patient@caresync.com");
-  await p.getByLabel("Password").fill(password);
-  await p.getByRole("button", { name: "Sign in" }).click();
-  await p.waitForURL(booking);
-  await p.getByText("Review consultation").waitFor();
-  await p.goto(process.env.WEB + "/dashboard/patient");
-  await p.reload();
-  await p.getByText("Welcome, Demo Patient").waitFor();
-  assert.ok(
-    await p.evaluate(() => document.documentElement.classList.contains("dark")),
-  );
-  await p.goto(process.env.WEB + "/doctors");
-  await p.getByText("View availability", { exact: false }).first().click();
-  await p.getByText("Online ·", { exact: false }).first().click();
-  await p.getByText("Review consultation").waitFor();
-  // Verify that browser return paths cannot settle or cancel an unpaid hold.
-  const hold = await p.request.post(process.env.WEB + "/api/appointments", {
-    headers: { origin: process.env.WEB },
-    data: { slot: new URL(p.url()).pathname.split("/").pop() },
-  });
-  assert.equal(hold.status(), 200);
-  const { id } = await hold.json();
-  await p.goto(process.env.WEB + "/payment/success?booking=" + id);
-  await p.getByText("Awaiting payment verification").waitFor();
-  assert.equal(await p.getByText("Download receipt").count(), 0);
-  await p.goto(process.env.WEB + "/payment/cancel?booking=" + id);
-  await p.getByText("Cancel reservation", { exact: true }).click();
-  await p.getByRole("dialog").getByText("Continue", { exact: true }).click();
-  await p.getByText("Your reservation was cancelled.").waitFor();
-  console.log(
-    "PASS Stripe return cannot verify payment, explicit cancellation releases reservation",
-  );
-  await (
-    await import("./video-test.mjs")
-  ).videoTest(browser, p, password, client);
-  assert.deepEqual(errors, []);
-  console.log("session and theme passed");
 } finally {
   await browser?.close();
   next.kill();
