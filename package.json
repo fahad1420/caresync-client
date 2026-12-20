@@ -8,7 +8,8 @@
     "build": "next build --webpack",
     "dev": "next dev",
     "start": "next start",
-    "lint": "eslint app"
+    "lint": "eslint app",
+    "pretest": "node test-build.mjs"
   },
   "keywords": [],
   "author": "",

@@ -1,4 +1,5 @@
 ﻿"use client";
+import { Video } from "./video";
 import { useQuery } from "@tanstack/react-query";
 import { Form, api } from "./api";
 import { toast } from "sonner";
@@ -10,7 +11,7 @@ export function Room({ b, role }: { b: any; role: string }) {
     queryFn: () => api(path),
     refetchInterval: live ? 5000 : false,
   });
-  if (!q.data)
+  if (q.error || !q.data)
     return (
       <p>{q.error ? "Consultation unavailable" : "Loading consultation…"}</p>
     );
@@ -34,7 +35,8 @@ export function Room({ b, role }: { b: any; role: string }) {
       )}
       {live && (
         <>
-          <h3>Online consultation · Text only</h3>
+          <h3>Online consultation</h3>
+          <Video appointment={b.id} doctor={role === "operator"} />
           <Form
             label="Send"
             submit={async (d) => {

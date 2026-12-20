@@ -1,7 +1,9 @@
-"use client";
+﻿"use client";
+import { useState } from "react";
 import { Room } from "./room";
 import { Action, Load, date, Form, api } from "./api";
 export function Visits({ role }: { role: string }) {
+  const [open, setOpen] = useState("");
   return (
     <>
       <h2 id="appointments">Appointments</h2>
@@ -23,7 +25,17 @@ export function Visits({ role }: { role: string }) {
               ))}
             </div>
             {list.map((b: any) => (
-              <details className="card" key={b.id}>
+              <details
+                name="visits"
+                onToggle={(e) => {
+                  const expanded = e.currentTarget.open;
+                  setOpen((prev) =>
+                    expanded ? b.id : prev === b.id ? "" : prev,
+                  );
+                }}
+                className="card"
+                key={b.id}
+              >
                 <summary>
                   {date(b.start)} ·{" "}
                   {role === "operator" ? b.patientName : b.doctorName}{" "}
@@ -36,9 +48,8 @@ export function Visits({ role }: { role: string }) {
                     {b.amount}
                   </p>
                   {role !== "admin" &&
-                    ["Confirmed", "In-Progress"].includes(b.status) && (
-                      <Room b={b} role={role} />
-                    )}
+                    ["Confirmed", "In-Progress"].includes(b.status) &&
+                    open === b.id && <Room b={b} role={role} />}
                   {b.symptoms && <p>Symptoms · {b.symptoms}</p>}
                   {b.status === "Pending" && role === "user" && (
                     <>

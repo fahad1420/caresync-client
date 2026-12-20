@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { Skeleton } from "./ui/skeleton";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
@@ -16,7 +16,12 @@ export async function api(path: string, data?: any) {
   return v;
 }
 export function useData(path: string) {
-  return useQuery({ queryKey: [path], queryFn: () => api(path), retry: false });
+  return useQuery({
+    queryKey: [path],
+    refetchInterval: path === "appointments" ? 15000 : false,
+    queryFn: () => api(path),
+    retry: false,
+  });
 }
 export function Load({
   path,

@@ -1,12 +1,13 @@
-import { chromium } from "playwright";
+﻿import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 const password = "Test" + crypto.randomUUID();
 Object.assign(process.env, {
-  WEB: "http://localhost:3000",
-  API: "http://localhost:4000",
-  PORT: "4000",
+  CARESYNC_TEST: "1",
+  WEB: "http://localhost:3310",
+  API: "http://localhost:4410",
+  PORT: "4410",
   JWT_SECRET: crypto.randomUUID(),
   DEMO_PASSWORD: password,
   ADMIN_PASSWORD: password,
@@ -15,13 +16,18 @@ const { server, cluster } = await import("../caresync-server/dist/demo.js");
 const { client } = await import("../caresync-server/dist/db.js");
 const next = spawn(
   process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "-p", "3000"],
+  ["node_modules/next/dist/bin/next", "start", "-p", "3310"],
   { stdio: ["ignore", "pipe", "inherit"] },
 );
 let browser;
 try {
   await once(next.stdout, "data");
   browser = await chromium.launch({
+    args: [
+      "--use-fake-device-for-media-stream",
+      "--use-fake-ui-for-media-stream",
+      "--autoplay-policy=no-user-gesture-required",
+    ],
     channel: process.env.BROWSER_CHANNEL || "msedge",
   });
   const p = await browser.newPage();
@@ -47,7 +53,11 @@ try {
           .getByText("View availability", { exact: false })
           .first()
           .waitFor();
-      if (path === "/" && [375, 1440].includes(width))
+      if (
+        process.env.CAPTURE_SCREENSHOTS &&
+        path === "/" &&
+        [375, 1440].includes(width)
+      )
         await p.screenshot({ path: "screenshots/home-" + width + ".png" });
       assert.ok(
         await p.evaluate(
@@ -74,6 +84,9 @@ try {
   await p.getByText("View availability", { exact: false }).first().click();
   await p.getByText("Online ·", { exact: false }).first().click();
   await p.getByText("Review consultation").waitFor();
+  await (
+    await import("./video-test.mjs")
+  ).videoTest(browser, p, password, client);
   assert.deepEqual(errors, []);
   console.log("session and theme passed");
 } finally {
