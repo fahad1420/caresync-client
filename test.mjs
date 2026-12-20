@@ -59,6 +59,16 @@ try {
         [375, 1440].includes(width)
       )
         await p.screenshot({ path: "screenshots/home-" + width + ".png" });
+      if (width === 375 && path === "/doctors") {
+        await p.getByRole("button", { name: "Search and filters" }).click();
+        await p.getByRole("dialog").getByLabel("City").fill("Dhaka");
+        await p.getByRole("dialog").getByText("Apply filters").click();
+        await p.waitForURL(/city=Dhaka/);
+        await p
+          .getByText("View availability", { exact: false })
+          .first()
+          .waitFor();
+      }
       assert.ok(
         await p.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -68,13 +78,20 @@ try {
     }
     console.log("viewport passed", width);
   }
-  await p.goto(process.env.WEB + "/login");
+  await p.goto(process.env.WEB + "/doctors");
+  await p.getByText("View availability", { exact: false }).first().click();
+  await p.locator('a[href^="/booking/"]').first().click();
+  const booking = p.url();
+  await p.getByText("Sign in to continue", { exact: false }).click();
+  await p.waitForURL("**/login?**");
   await p.waitForTimeout(400);
   await p.getByLabel("Toggle theme").click();
   await p.getByLabel("Email").fill("patient@caresync.com");
   await p.getByLabel("Password").fill(password);
   await p.getByRole("button", { name: "Sign in" }).click();
-  await p.waitForURL("**/dashboard/patient");
+  await p.waitForURL(booking);
+  await p.getByText("Review consultation").waitFor();
+  await p.goto(process.env.WEB + "/dashboard/patient");
   await p.reload();
   await p.getByText("Welcome, Demo Patient").waitFor();
   assert.ok(

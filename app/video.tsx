@@ -79,7 +79,11 @@ export function Video({
         if (closed) return;
         stream = await navigator.mediaDevices.getUserMedia({
           audio: true,
-          video: true,
+          video: {
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            frameRate: { ideal: 24 },
+          },
         });
         if (closed) {
           stream.getTracks().forEach((t) => t.stop());
@@ -91,7 +95,14 @@ export function Video({
           iceServers: stun ? [{ urls: stun }] : [],
         });
         pc.ontrack = (e) => {
-          if (remote.current) remote.current.srcObject = e.streams[0];
+          const player = remote.current;
+          if (!player) return;
+          if (player.srcObject !== e.streams[0])
+            player.srcObject = e.streams[0];
+          void player.play().catch(() => {
+            player.controls = true;
+            setStatus("Press play to start incoming video.");
+          });
         };
         pc.onconnectionstatechange = () => {
           if (closed) return;
@@ -140,6 +151,7 @@ export function Video({
             <video
               className="w-full bg-black rounded-xl"
               aria-label="Other participant"
+              controls
               autoPlay
               playsInline
               ref={remote}
