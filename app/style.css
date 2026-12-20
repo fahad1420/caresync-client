@@ -420,3 +420,47 @@ footer {
     grid-column: 1/-1;
   }
 }
+.visit-planner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+.clinician {
+  border-top: 5px solid var(--accent);
+  position: sticky;
+  top: 110px;
+}
+.clinician h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+.slot-choice {
+  padding: 16px 20px;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+.slot-choice time {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.slot-choice:hover,
+.slot-choice:focus-visible {
+  background: var(--tint);
+  text-decoration: none;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--accent);
+  font: 800 1.55rem "Manrope Variable";
+}
+@media (max-width: 850px) {
+  .visit-planner {
+    grid-template-columns: 1fr;
+  }
+  .clinician {
+    position: static;
+  }
+}

@@ -41,8 +41,14 @@ export function Load({
       <Skeleton className="h-12" />
       <span className="sr-only">Loading...</span>
     </div>
-  ) : Array.isArray(q.data) && !q.data.length ? (
-    <p>No entries yet.</p>
+  ) : Array.isArray(q.data) && !q.data.length && path !== "saved" ? (
+    <p>
+      {path === "appointments"
+        ? "No appointments yet."
+        : path === "payments"
+          ? "Your transactions and receipts will appear here."
+          : "No entries yet."}
+    </p>
   ) : (
     children(q.data)
   );

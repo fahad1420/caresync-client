@@ -104,6 +104,42 @@ try {
     );
     await p.goto(process.env.WEB + "/doctors");
     await p.getByText("View availability", { exact: false }).first().click();
+    await p.getByRole("button", { name: "In person", exact: true }).click();
+    await p.locator('a[href^="/booking/"]').first().waitFor();
+    assert.equal(
+      await p
+        .locator('a[href^="/booking/"]')
+        .filter({ hasText: "Online" })
+        .count(),
+      0,
+    );
+    await p.getByRole("button", { name: "Online", exact: true }).click();
+    await p
+      .getByRole("button", { name: "Save specialist", exact: true })
+      .click();
+    await p.getByRole("dialog").getByText("Continue").click();
+    await p
+      .getByRole("button", { name: "Remove favorite", exact: true })
+      .waitFor();
+    const profile = p.url();
+    await p.goto(process.env.WEB + "/dashboard/patient");
+    await p.reload();
+    assert.equal(
+      await p
+        .getByText("View availability", { exact: false })
+        .first()
+        .getAttribute("href", { timeout: 8000 }),
+      new URL(profile).pathname,
+    );
+    await p
+      .getByRole("button", { name: "Remove favorite", exact: true })
+      .click();
+    await p.getByRole("dialog").getByText("Continue").click();
+    await p.getByText("No saved specialists yet").waitFor();
+    await p.reload();
+    await p.getByText("No saved specialists yet").waitFor();
+    console.log("PASS saved doctor survives refresh and removal persists");
+    await p.goto(profile);
     await p.getByText("Online ·", { exact: false }).first().click();
     await p.getByText("Review consultation").waitFor();
     // Verify that browser return paths cannot settle or cancel an unpaid hold.
