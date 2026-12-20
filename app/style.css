@@ -339,3 +339,84 @@ textarea {
     font-size: 16px;
   }
 }
+
+.sun,
+html.dark .moon {
+  display: none;
+}
+html.dark .sun {
+  display: block;
+}
+nav a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+.specialist {
+  grid-template-rows: auto 1fr auto auto;
+  align-content: stretch;
+}
+.specialist p {
+  margin: 0;
+}
+.stories,
+.footer-grid,
+.legal {
+  display: grid;
+  gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: 1fr 2fr;
+}
+.stories {
+  background: var(--panel);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+.stories strong {
+  display: block;
+  font: 800 3.5rem/1.2 "Manrope Variable";
+  color: var(--accent);
+}
+.stories blockquote {
+  font: 650 clamp(1.15rem, 2vw, 1.6rem)/1.45 "Manrope Variable";
+  margin: 16px 0;
+}
+footer {
+  background: var(--panel);
+}
+.footer-grid {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.footer-grid > div {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.footer-grid p {
+  max-width: 36ch;
+}
+.footer-grid h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.legal {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 18px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+@media (max-width: 720px) {
+  .stories,
+  .legal {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+}

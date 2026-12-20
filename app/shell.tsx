@@ -1,8 +1,9 @@
-﻿"use client";
-import { Activity, Moon, Menu } from "lucide-react";
+"use client";
+import { Activity, Moon, Sun, Menu } from "lucide-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster, toast } from "sonner";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { api, useData, roles, dashboard } from "./api";
 const logo = (
   <a href="/" className="logo">
@@ -10,16 +11,46 @@ const logo = (
     CareSync
   </a>
 );
-const links = (
-  <>
-    <a href="/">Home</a>
-    <a href="/doctors">Find Specialists</a>
-    <a href="/clinics">Clinics</a>
-    <a href="/departments">Departments</a>
-    <a href="/how-it-works">How it works</a>
-    <a href="/ai-assistant">AI Assistant</a>
-  </>
-);
+function Links() {
+  const current = usePathname();
+  return (
+    <>
+      <a aria-current={current === "/" ? "page" : undefined} href="/">
+        Home
+      </a>
+      <a
+        aria-current={current === "/doctors" ? "page" : undefined}
+        href="/doctors"
+      >
+        Find Specialists
+      </a>
+      <a
+        aria-current={current === "/clinics" ? "page" : undefined}
+        href="/clinics"
+      >
+        Clinics
+      </a>
+      <a
+        aria-current={current === "/departments" ? "page" : undefined}
+        href="/departments"
+      >
+        Departments
+      </a>
+      <a
+        aria-current={current === "/how-it-works" ? "page" : undefined}
+        href="/how-it-works"
+      >
+        How it works
+      </a>
+      <a
+        aria-current={current === "/ai-assistant" ? "page" : undefined}
+        href="/ai-assistant"
+      >
+        AI Assistant
+      </a>
+    </>
+  );
+}
 function Header() {
   const { data: u } = useData("me");
   useEffect(() => {
@@ -32,7 +63,9 @@ function Header() {
     <header>
       <nav className="wrap">
         {logo}
-        <div className="hidden xl:flex gap-5">{links}</div>
+        <div className="hidden xl:flex gap-5">
+          <Links />
+        </div>
         <div className="row">
           <button
             aria-label="Toggle theme"
@@ -45,10 +78,11 @@ function Header() {
                 : "light")
             }
           >
-            <Moon size={18} />
+            <Moon className="moon" size={18} />
+            <Sun className="sun" size={18} />
           </button>
           {u ? (
-            <details>
+            <details name="navigation">
               <summary>
                 {u.avatar && (
                   <img
@@ -85,11 +119,13 @@ function Header() {
               </a>
             </>
           )}
-          <details className="xl:hidden">
+          <details name="navigation" className="xl:hidden">
             <summary aria-label="Navigation">
               <Menu />
             </summary>
-            <div className="card stack menu">{links}</div>
+            <div className="card stack menu">
+              <Links />
+            </div>
           </details>
         </div>
       </nav>
@@ -108,24 +144,40 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <footer>
-        <div className="wrap stack">
-          {logo}
-          <div className="row">
-            {links}
-            <a href="/about">About</a>
-            <a href="/contact">Contact support</a>
-            <a
-              href="https://x.com/intent/post?text=CareSync"
-              aria-label="Share CareSync on X"
-            >
-              𝕏
-            </a>
+        <div className="wrap">
+          <div className="footer-grid">
+            <div>
+              {logo}
+              <p>
+                Explore specialists and manage visits in Bangladesh. Appointment
+                times follow Dhaka local time.
+              </p>
+            </div>
+            <div>
+              <h3>Find care</h3>
+              <a href="/doctors">Specialists</a>
+              <a href="/departments">Departments</a>
+              <a href="/clinics">Clinics</a>
+              <a href="/ai-assistant">AI assistant</a>
+            </div>
+            <div>
+              <h3>Help and information</h3>
+              <a href="/how-it-works">How it works</a>
+              <a href="/about">About CareSync</a>
+              <a href="/contact">Contact support</a>
+              <a href="https://x.com/intent/post?text=CareSync">
+                𝕏 Share CareSync
+              </a>
+            </div>
           </div>
-          <p>
-            © 2026 CareSync · Educational demo with synthetic profiles, clinics,
-            ratings and testimonials. Photos are illustrative. No real medical
-            care. For emergencies call local emergency services.
-          </p>
+          <div className="legal">
+            <b>© 2026 CareSync</b>
+            <p>
+              Educational demo only. Profiles, clinics, ratings and patient
+              stories are fictional. Photos are illustrative. No medical care is
+              provided. For emergencies, call local emergency services.
+            </p>
+          </div>
         </div>
       </footer>
       <Toaster richColors />

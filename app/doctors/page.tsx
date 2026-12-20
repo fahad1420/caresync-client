@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useRef } from "react";
 import { Cards } from "../cards";
@@ -55,7 +55,7 @@ function Results() {
   return (
     <section className="stack">
       <h1>Find specialists</h1>
-      <p>Synthetic demo directory · Fees in BDT</p>
+      <p>Compare fees in Bangladeshi taka (৳). All profiles are fictional.</p>
       <button className="md:hidden" onClick={() => drawer.current?.showModal()}>
         Search and filters
       </button>
@@ -76,7 +76,9 @@ function Results() {
       <Load path={"doctors?" + query}>
         {(v) => (
           <>
-            <b>{v.total} specialists</b>
+            <b>
+              {v.total} {v.total === 1 ? "specialist" : "specialists"}
+            </b>
             <Cards items={v.items} />
             <div className="row">
               {[v.page - 1, v.page + 1]
@@ -86,7 +88,7 @@ function Results() {
                     key={n}
                     href={"?" + new URLSearchParams({ ...p, page: String(n) })}
                   >
-                    Page {n}
+                    {n < v.page ? "← Previous" : "Next →"}
                   </a>
                 ))}
             </div>
@@ -103,4 +105,3 @@ export default function Page() {
     </Suspense>
   );
 }
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Search } from "lucide-react";
@@ -12,14 +12,14 @@ export default function Home() {
       <section className="hero">
         <motion.div initial={{ y: 10 }} animate={{ y: 0 }} className="stack">
           <div>
-            <small>● Specialist care · Demo platform</small>
+            <small>Bangladesh · Appointment booking demo</small>
           </div>
           <h1>
-            Find the right doctor, <span className="accent">on your time.</span>
+            Find a specialist <span className="accent">near you.</span>
           </h1>
           <p className="text-lg max-w-md">
-            Compare specialists, see available times and book an online or
-            in-person visit in one place.
+            Check fees and available times before you book a video call or a
+            clinic visit.
           </p>
           <form action="/doctors" className="card search gap-2">
             <input
@@ -27,14 +27,18 @@ export default function Home() {
               name="search"
               placeholder="Doctor, specialty or condition"
             />
-            <input aria-label="City" name="city" placeholder="City" />
+            <input
+              aria-label="City"
+              name="city"
+              placeholder="City, e.g. Dhaka"
+            />
             <button>
               <Search size={18} />
               Search
             </button>
           </form>
           <div className="row text-sm">
-            Popular <a href="/doctors?department=Cardiology">Cardiology</a>
+            Browse <a href="/doctors?department=Cardiology">Cardiology</a>
             <a href="/doctors?department=Dermatology">Dermatology</a>
           </div>
         </motion.div>
@@ -45,36 +49,58 @@ export default function Home() {
           <h2>Featured specialists</h2>
           <a href="/doctors">View all →</a>
         </div>
-        <p>Synthetic profiles and ratings · Illustrative photography</p>
+        <p>These sample profiles use fictional names and ratings.</p>
         <Load path="doctors?limit=3">{(v) => <Cards items={v.items} />}</Load>
       </section>
       <Directory />
       <Steps />
-      <section className="card stack">
+
+      <section className="stories" aria-label="Patient stories">
         <Load path="doctors?limit=1">
           {(v) => (
-            <h3>{v.total} verified demo profiles · 2 consultation modes</h3>
+            <div>
+              <strong>{v.total}</strong>
+              <div>Verified demo profiles</div>
+              <p>Video and in-person visits</p>
+            </div>
           )}
         </Load>
-        <h2>
-          {
-            [
-              "“I could compare fees before choosing a time.”",
-              "“My visits and receipts were easy to find.”",
-            ][i]
-          }
-        </h2>
-        <div>Illustrative patient story {i + 1} / 2</div>
         <div>
-          <button className="soft" onClick={() => set(1 - i)}>
-            Next story →
-          </button>
+          <b>Sample patient stories</b>
+          <blockquote aria-live="polite">
+            {
+              [
+                "\u201cI needed an appointment after work. I checked the evening slots and compared the fees before I booked.\u201d",
+                "\u201cWhen I needed my receipt, I opened the appointment in my dashboard and downloaded the PDF.\u201d",
+              ][i]
+            }
+          </blockquote>
+          <div className="row">
+            <button
+              className="soft"
+              aria-label="Previous story"
+              onClick={() => set(1 - i)}
+            >
+              ←
+            </button>
+            {i + 1} of 2
+            <button
+              className="soft"
+              aria-label="Next story"
+              onClick={() => set(1 - i)}
+            >
+              →
+            </button>
+          </div>
         </div>
       </section>
       <Directory clinics />
       <section className="card">
-        <h2>Unsure where to start?</h2>
-        <p>Explore general health information with the AI assistant.</p>
+        <h2>Which department should I choose?</h2>
+        <p>
+          Try a sample question in the AI assistant to explore specialties.
+          Leave out names and personal health details.
+        </p>
         <a href="/ai-assistant">Ask a question →</a>
       </section>
       <section className="stack">
@@ -82,6 +108,13 @@ export default function Home() {
         <details className="card">
           <summary>Can I book real medical care?</summary>
           <p>No. All appointments and payments are demonstrations.</p>
+        </details>
+        <details className="card">
+          <summary>Where can I find my video call?</summary>
+          <p>
+            Open the appointment in your dashboard. The join button appears when
+            the doctor starts the visit.
+          </p>
         </details>
         <details className="card">
           <summary>Can I cancel a reservation?</summary>
@@ -92,7 +125,7 @@ export default function Home() {
         </details>
       </section>
       <a className="btn" href="/doctors">
-        Find your appointment →
+        Browse available specialists →
       </a>
     </>
   );

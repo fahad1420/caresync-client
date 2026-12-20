@@ -1,4 +1,4 @@
-﻿import { Access } from "../access";
+import { Access } from "../access";
 import { Directory, Steps } from "../directory";
 import { notFound } from "next/navigation";
 export default async function Page({
@@ -22,11 +22,28 @@ export default async function Page({
         <section>
           <h1>About CareSync</h1>
           <p>
-            A Programming Hero Batch 14 demonstration of specialist discovery,
-            appointment scheduling and sandbox billing. All clinical identities
-            and endorsements are fictional.
+            CareSync lets you compare consultation fees, choose a time and keep
+            track of visits and receipts from one dashboard.
           </p>
-          <a href="/contact">Contact support</a>
+          <div className="tiles mt-6">
+            <article className="card">
+              <h2>Before a visit</h2>
+              <p>
+                Search by specialty or city. Choose a video call or a clinic
+                visit and check the fee before reserving a time.
+              </p>
+              <a href="/doctors">Find a specialist →</a>
+            </article>
+            <article className="card">
+              <h2>About this demo</h2>
+              <p>
+                This educational project uses fictional profiles and test
+                payments. Please use sample information only. No medical care is
+                provided.
+              </p>
+              <a href="/contact">Contact support →</a>
+            </article>
+          </div>
         </section>
       );
     default:

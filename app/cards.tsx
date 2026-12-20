@@ -12,7 +12,7 @@ export function Cards({
   return items.length ? (
     <div className="tiles">
       {items.map((d: any) => (
-        <article className="card stack" key={d.id}>
+        <article className="card stack specialist" key={d.id}>
           <div className="row">
             <img
               loading="lazy"
@@ -55,6 +55,14 @@ export function Cards({
       ))}
     </div>
   ) : (
-    <p>No specialists match. Try a different department or city.</p>
+    <div className="card">
+      <h3>{saved ? "No saved specialists yet" : "No matching specialists"}</h3>
+      <p>
+        {saved
+          ? "Save a doctor from the directory to find them here."
+          : "Try another city or widen the fee range."}
+      </p>
+      <a href="/doctors">Browse all specialists</a>
+    </div>
   );
 }
