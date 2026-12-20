@@ -1,4 +1,5 @@
-"use client";
+﻿"use client";
+import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { api, dashboard, useData } from "./api";
@@ -11,13 +12,22 @@ export function Private({
   children: (u: any) => React.ReactNode;
   role?: string;
 }) {
+  const pathname = usePathname();
   const q = useData("me");
   if (q.isPending) return <p>Checking session...</p>;
   if (q.error) return <p>Session service unavailable</p>;
   if (!q.data)
     return (
       <section>
-        <a href="/login">Sign in to continue ?</a>
+        <a
+          href={
+            pathname.startsWith("/booking/")
+              ? "/login?returnTo=" + encodeURIComponent(pathname)
+              : "/login"
+          }
+        >
+          Sign in to continue →
+        </a>
       </section>
     );
   if (role && role !== q.data.role) return <p>Access denied</p>;
@@ -41,7 +51,12 @@ export function Access({ signup = false }: { signup?: boolean }) {
           "Use six or more characters with upper and lower case letters",
         );
       const v = await api("auth/" + method, d);
-      location.assign(dashboard(v.role));
+      const target = new URLSearchParams(location.search).get("returnTo") || "";
+      location.assign(
+        v.role === "user" && /^\/booking\/[0-9a-f-]{36}$/.test(target)
+          ? target
+          : dashboard(v.role),
+      );
     } catch (e: any) {
       toast.error(e.message);
     }

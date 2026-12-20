@@ -1,6 +1,6 @@
 ﻿"use client";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
 import { Cards } from "../cards";
 import { Load } from "../api";
 function Results() {
@@ -8,53 +8,70 @@ function Results() {
     p = Object.fromEntries(params),
     query = new URLSearchParams(params);
   for (const [k, v] of params) if (!v) query.delete(k);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const filters = (
+    <form className="tiles mt-4">
+      {["search", "department", "city", "min", "max"].map((k, i) => (
+        <label key={k}>
+          {
+            [
+              "Name or condition",
+              "Department",
+              "City",
+              "Minimum fee",
+              "Maximum fee",
+            ][i]
+          }
+          <input
+            type={i > 2 ? "number" : "text"}
+            min="0"
+            name={k}
+            defaultValue={p[k]}
+          />
+        </label>
+      ))}
+      <label>
+        Consultation
+        <select name="mode" defaultValue={p.mode}>
+          <option value="">Any mode</option>
+          <option>Online</option>
+          <option>In person</option>
+        </select>
+      </label>
+      <label>
+        Sort by
+        <select name="sort" defaultValue={p.sort}>
+          <option value="rating">Rating</option>
+          <option value="fee">Lowest fee</option>
+          <option value="highest">Highest fee</option>
+        </select>
+      </label>
+      <div className="row">
+        <button>Apply filters</button>
+        <a href="/doctors">Reset</a>
+      </div>
+    </form>
+  );
   return (
     <section className="stack">
       <h1>Find specialists</h1>
       <p>Synthetic demo directory · Fees in BDT</p>
-      <details className="card" open>
+      <button className="md:hidden" onClick={() => drawer.current?.showModal()}>
+        Search and filters
+      </button>
+      <dialog
+        aria-label="Filter specialists"
+        ref={drawer}
+        className="ml-auto mr-0 max-h-screen h-screen w-96"
+      >
+        <button className="soft" onClick={() => drawer.current?.close()}>
+          Close
+        </button>
+        {filters}
+      </dialog>
+      <details className="card hidden md:block" open>
         <summary>Search and filters</summary>
-        <form className="tiles mt-4">
-          {["search", "department", "city", "min", "max"].map((k, i) => (
-            <label key={k}>
-              {
-                [
-                  "Name or condition",
-                  "Department",
-                  "City",
-                  "Minimum fee",
-                  "Maximum fee",
-                ][i]
-              }
-              <input
-                type={i > 2 ? "number" : "text"}
-                min="0"
-                name={k}
-                defaultValue={p[k]}
-              />
-            </label>
-          ))}
-          <label>
-            Consultation
-            <select name="mode" defaultValue={p.mode}>
-              <option value="">Any mode</option>
-              <option>Online</option>
-              <option>In person</option>
-            </select>
-          </label>
-          <label>
-            Sort by
-            <select name="sort" defaultValue={p.sort}>
-              <option value="rating">Rating</option>
-              <option value="fee">Lowest fee</option>
-              <option value="highest">Highest fee</option>
-            </select>
-          </label>
-          <div className="row">
-            <button>Apply filters</button>
-            <a href="/doctors">Reset</a>
-          </div>
-        </form>
+        {filters}
       </details>
       <Load path={"doctors?" + query}>
         {(v) => (
@@ -86,3 +103,4 @@ export default function Page() {
     </Suspense>
   );
 }
+
