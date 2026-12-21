@@ -69,10 +69,7 @@ function Results() {
         </button>
         {filters}
       </dialog>
-      <details className="card hidden md:block" open>
-        <summary>Search and filters</summary>
-        {filters}
-      </details>
+      <div className="card hidden md:block">{filters}</div>
       <Load path={"doctors?" + query}>
         {(v) => (
           <>
@@ -100,7 +97,7 @@ function Results() {
 }
 export default function Page() {
   return (
-    <Suspense>
+    <Suspense fallback={<p role="status">Loading specialist filters...</p>}>
       <Results />
     </Suspense>
   );

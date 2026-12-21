@@ -52,7 +52,7 @@ function Links() {
   );
 }
 function Header() {
-  const { data: u } = useData("me");
+  const { data: u, isPending } = useData("me");
   useEffect(() => {
     if (sessionStorage.getItem("signedOut")) {
       sessionStorage.removeItem("signedOut");
@@ -85,7 +85,9 @@ function Header() {
             <Moon className="moon" size={18} />
             <Sun className="sun" size={18} />
           </button>
-          {u ? (
+          {isPending ? (
+            <span role="status">Checking session...</span>
+          ) : u ? (
             <details name="navigation">
               <summary>
                 {u.avatar ? (

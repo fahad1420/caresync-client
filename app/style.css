@@ -464,3 +464,21 @@ footer {
     position: static;
   }
 }
+
+html.dark button.soft {
+  color: #edfffc;
+  background: #174e4a;
+  border: 1px solid #64c9bc;
+}
+html.dark button.soft:hover,
+html.dark button.soft:focus-visible {
+  background: #205f59;
+  filter: none;
+  color: white;
+}
+html.dark button.soft:disabled {
+  opacity: 1;
+  background: #223b48;
+  color: #d6e7ed;
+  border-color: #7491a0;
+}

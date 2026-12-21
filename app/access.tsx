@@ -1,4 +1,5 @@
 ﻿"use client";
+import { Skeleton } from "./ui/skeleton";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -14,23 +15,53 @@ export function Private({
 }) {
   const pathname = usePathname();
   const q = useData("me");
-  if (q.isPending) return <p>Checking session...</p>;
-  if (q.error) return <p>Session service unavailable</p>;
-  if (!q.data)
+  if (q.isPending)
     return (
-      <section>
-        <a
-          href={
-            pathname.startsWith("/booking/")
-              ? "/login?returnTo=" + encodeURIComponent(pathname)
-              : "/login"
-          }
-        >
-          Sign in to continue →
-        </a>
+      <section className="card stack max-w-xl" role="status">
+        <b>Checking your session...</b>
+        <Skeleton className="h-6 w-2/3" />
+        <Skeleton className="h-16" />
       </section>
     );
-  if (role && role !== q.data.role) return <p>Access denied</p>;
+  if (q.error)
+    return (
+      <section className="card stack max-w-xl" role="alert">
+        <h1 className="text-2xl">Unable to check your session</h1>
+        <p>The server may be waking up. Please try again in a moment.</p>
+        <button onClick={() => q.refetch()}>Try again</button>
+      </section>
+    );
+  if (!q.data)
+    return (
+      <section className="card stack max-w-xl">
+        <h1 className="text-2xl">Sign in required</h1>
+        <p>
+          {pathname.startsWith("/booking/")
+            ? "Sign in as a patient to review this appointment. You will return to your chosen time."
+            : "Use your CareSync account to access this private page."}
+        </p>
+        <div className="row">
+          <a
+            className="btn"
+            href={
+              pathname.startsWith("/booking/")
+                ? "/login?returnTo=" + encodeURIComponent(pathname)
+                : "/login"
+            }
+          >
+            Sign in to continue →
+          </a>
+          <a href="/doctors">Browse specialists</a>
+        </div>
+      </section>
+    );
+  if (role && role !== q.data.role)
+    return (
+      <section className="card stack max-w-xl">
+        <h1 className="text-2xl">Access denied</h1>
+        <a href={dashboard(q.data.role)}>Return to my dashboard</a>
+      </section>
+    );
   return children(q.data);
 }
 export function Access({ signup = false }: { signup?: boolean }) {
