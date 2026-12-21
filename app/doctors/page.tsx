@@ -56,9 +56,11 @@ function Results() {
     <section className="stack">
       <h1>Find specialists</h1>
       <p>Compare fees in Bangladeshi taka (৳). All profiles are fictional.</p>
-      <button className="md:hidden" onClick={() => drawer.current?.showModal()}>
-        Search and filters
-      </button>
+      <div className="md:hidden">
+        <button className="w-full" onClick={() => drawer.current?.showModal()}>
+          Search and filters
+        </button>
+      </div>
       <dialog
         aria-label="Filter specialists"
         ref={drawer}

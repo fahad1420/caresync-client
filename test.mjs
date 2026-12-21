@@ -62,6 +62,19 @@ try {
           [375, 1440].includes(width)
         )
           await p.screenshot({ path: "screenshots/home-" + width + ".png" });
+        if (path === "/doctors") {
+          assert.equal(
+            await p
+              .getByText("Search and filters", { exact: true })
+              .filter({ visible: true })
+              .count(),
+            width < 768 ? 1 : 0,
+          );
+          assert.equal(
+            await p.getByRole("button", { name: "Apply filters" }).count(),
+            width < 768 ? 0 : 1,
+          );
+        }
         if (width === 375 && path === "/doctors") {
           await p.getByRole("button", { name: "Search and filters" }).click();
           await p.getByRole("dialog").getByLabel("City").fill("Dhaka");
