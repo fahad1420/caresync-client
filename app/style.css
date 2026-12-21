@@ -482,3 +482,13 @@ html.dark button.soft:disabled {
   color: #d6e7ed;
   border-color: #7491a0;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: hero-enter 280ms ease-out;
+  }
+}
+@keyframes hero-enter {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}

@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { Load } from "./api";
@@ -11,7 +10,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <motion.div initial={{ y: 10 }} animate={{ y: 0 }} className="stack">
+        <div className="stack hero-copy">
           <div>
             <small>Bangladesh · Appointment booking demo</small>
           </div>
@@ -42,8 +41,8 @@ export default function Home() {
             Browse <a href="/doctors?department=Cardiology">Cardiology</a>
             <a href="/doctors?department=Dermatology">Dermatology</a>
           </div>
-        </motion.div>
-        <Image priority width={760} height={475} sizes="(max-width: 768px) 100vw, 50vw" src="/0.jpg" alt="Medical consultation" />
+        </div>
+        <Image fetchPriority="high" loading="eager" width={760} height={475} sizes="(max-width: 768px) 100vw, 50vw" src="/0.jpg" alt="Medical consultation" />
       </section>
       <section className="stack">
         <div className="row justify-between">
