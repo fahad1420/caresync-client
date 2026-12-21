@@ -4,12 +4,12 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 export async function api(path: string, data?: any) {
-  const r = await fetch("/api/" + path, {
+  const r = await fetch("/api/" + (path === "me" ? "me?optional=1" : path), {
     method: data ? "POST" : "GET",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  if (r.status === 401 && path === "me") return null;
+  if (path === "me" && (r.status === 204 || r.status === 401)) return null;
   const v = await r.json().catch(() => null);
   if (!r.ok || !v)
     throw Error(v?.error || "Service unavailable. Please retry.");
@@ -18,6 +18,7 @@ export async function api(path: string, data?: any) {
 export function useData(path: string) {
   return useQuery({
     queryKey: [path],
+    staleTime: path === "me" ? 5000 : 0,
     refetchInterval: path === "appointments" ? 15000 : false,
     queryFn: () => api(path),
     retry: false,

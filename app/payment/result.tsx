@@ -32,12 +32,12 @@ function Status({ id, returned }: { id: string; returned: string }) {
     back = returned === "cancel" && ["Pending", "Failed"].includes(p.status);
   return (
     <div className="card stack">
-      <h2 aria-live="polite">
+      <h1 aria-live="polite">
         {messages[p.status] ||
           (back
             ? "Checkout closed. The slot is still on hold."
             : "Awaiting payment verification")}
-      </h2>
+      </h1>
       <p>
         BDT {p.amount} · {p.status}
       </p>

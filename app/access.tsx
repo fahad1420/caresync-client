@@ -94,7 +94,7 @@ export function Access({ signup = false }: { signup?: boolean }) {
   }
   return (
     <section className="card stack max-w-md">
-      <h2>{signup ? "Create an account" : "Welcome back"}</h2>
+      <h1>{signup ? "Create an account" : "Welcome back"}</h1>
       <p>Demo only. Use fictional information.</p>
       <form
         className="stack"

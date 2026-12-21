@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Search } from "lucide-react";
@@ -42,7 +43,7 @@ export default function Home() {
             <a href="/doctors?department=Dermatology">Dermatology</a>
           </div>
         </motion.div>
-        <img src="/0.jpg" alt="Medical consultation" />
+        <Image priority width={760} height={475} sizes="(max-width: 768px) 100vw, 50vw" src="/0.jpg" alt="Medical consultation" />
       </section>
       <section className="stack">
         <div className="row justify-between">

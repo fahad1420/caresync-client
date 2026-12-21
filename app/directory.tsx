@@ -1,10 +1,11 @@
 ﻿"use client";
 import { Load } from "./api";
 import { Hospital, HeartPulse } from "lucide-react";
-export function Directory({ clinics = false }: { clinics?: boolean }) {
+export function Directory({ clinics = false, standalone = false }: { clinics?: boolean; standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section className="stack">
-      <h2>{clinics ? "Demo medical centers" : "Explore departments"}</h2>
+      <Heading>{clinics ? "Demo medical centers" : "Explore departments"}</Heading>
       <Load path={clinics ? "clinics" : "departments"}>
         {(items) => (
           <div className="tiles">
@@ -29,10 +30,11 @@ export function Directory({ clinics = false }: { clinics?: boolean }) {
     </section>
   );
 }
-export function Steps() {
+export function Steps({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section className="stack">
-      <h2>How it works</h2>
+      <Heading>How it works</Heading>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           "Find a doctor",

@@ -12,11 +12,11 @@ export default async function Page({
     case "register":
       return <Access signup />;
     case "departments":
-      return <Directory />;
+      return <Directory standalone />;
     case "clinics":
-      return <Directory clinics />;
+      return <Directory standalone clinics />;
     case "how-it-works":
-      return <Steps />;
+      return <Steps standalone />;
     case "about":
       return (
         <section>

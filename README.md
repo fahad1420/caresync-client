@@ -95,3 +95,17 @@ Checkout uses one idempotency key per booking. A signed, test-mode, paid Checkou
 
 The server integration suite uses mocked Checkout transport and Stripe SDK signatures with synthetic secrets. The client suite verifies that a forged success return cannot produce a receipt. Neither suite performs a real payment or establishes sandbox account eligibility.
 
+## Assignment verification guide
+
+| Challenge | Implementation | Verification |
+| --- | --- | --- |
+| Analytics | analytics.ts groups doctor visits by month and sums verified BDT amounts | Compare the operator dashboard with verified invoices |
+| Slot collisions | slots.ts and appointments.ts reject overlaps and reserve atomically | Server npm test sends 12 competing requests for one slot and expects one success |
+| Access control | auth.ts verifies JWT, account version, suspension and role | Server tests cover expired tokens, 401, 403 and ownership |
+| Specialist discovery | catalog.ts combines specialty, name, city, mode and fee bounds before sorting and paging | Test both visit modes and compare totals across pages |
+
+The optional features are saved specialists, persistent light and dark themes, and PDF receipts. In the private evaluator handoff use the patient account for favorites and receipts, the doctor for the queue and the administrator for payment audits. Never enter real medical data.
+
+The extended client review covers 320, 375, 390, 768, 1024, 1440 and 1920 px. Camera access needs browser permission. Direct peer connections may fail on restrictive networks without TURN. A sleeping free backend can delay the first directory request.
+
+The directory uses original inline illustrations for synthetic clinicians who would otherwise share a photo.

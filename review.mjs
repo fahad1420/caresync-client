@@ -67,7 +67,7 @@ export async function review(browser, password, client) {
         (t) => document.documentElement.classList.toggle("dark", t === "dark"),
         theme,
       );
-      for (const width of [375, 768, 1024, 1440]) {
+      for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: 900 });
         await page.evaluate(
           () =>
@@ -172,7 +172,7 @@ export async function review(browser, password, client) {
       if (!response.ok()) problems.add("Broken " + new URL(url).pathname);
     }
     console.log(
-      "UI review: 20 routes, 4 widths, 2 themes, " +
+      "UI review: 20 routes, 7 widths, 2 themes, " +
         links.size +
         " internal links, contact to admin inbox, dashboard reloads",
     );
