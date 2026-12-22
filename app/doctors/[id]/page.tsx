@@ -1,4 +1,5 @@
 ﻿"use client";
+import { clinicName } from "../../labels";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { BadgeCheck, CalendarDays, MapPin, Video } from "lucide-react";
@@ -28,7 +29,7 @@ function Specialist({ d }: { d: any }) {
       <div className="stack card clinician">
         <div className="row">
           <Portrait doctor={d} />
-          <small>Verified · Demo profile</small>
+          <small>Verified · Fictional profile</small>
         </div>
         <div>
           <h1>{d.name}</h1>
@@ -40,7 +41,7 @@ function Specialist({ d }: { d: any }) {
         </div>
         <div className="row">
           <MapPin size={18} />
-          {d.clinic}, {d.city}
+          {clinicName(d.clinic)}, {d.city}
         </div>
         <div className="row">
           <BadgeCheck size={18} />

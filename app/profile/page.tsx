@@ -1,4 +1,5 @@
 ﻿"use client";
+import { accountName } from "../labels";
 import { Private } from "../access";
 import { api, Form } from "../api";
 import { toast } from "sonner";
@@ -19,6 +20,7 @@ export default function Page() {
             <h2>Profile settings</h2>
             <Form
               submit={async (d) => {
+                if (d.name === accountName(u.name)) d.name = u.name;
                 if (d.photo.size)
                   d.avatar = (
                     await api("avatar", { image: await read(d.photo) })
@@ -30,7 +32,7 @@ export default function Page() {
               {["name", "phone", "bio", "avatar"].map((k) => (
                 <label key={k}>
                   {k}
-                  <input name={k} defaultValue={u[k]} />
+                  <input name={k} defaultValue={k === "name" ? accountName(u.name) : u[k]} />
                 </label>
               ))}
               <label>

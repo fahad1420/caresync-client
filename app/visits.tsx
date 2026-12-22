@@ -1,4 +1,5 @@
 ﻿"use client";
+import { clinicName, accountName } from "./labels";
 import { useState } from "react";
 import { Room } from "./room";
 import { Action, Load, date, Form, api } from "./api";
@@ -62,7 +63,7 @@ export function Visits({ role }: { role: string }) {
                 </summary>
                 <div className="stack mt-5">
                   <p>
-                    {b.patientName} · {b.doctorName} · {b.mode} · {b.clinic} ·
+                    {accountName(b.patientName)} · {b.doctorName} · {b.mode} · {clinicName(b.clinic)} ·
                     BDT
                     {b.amount}
                   </p>

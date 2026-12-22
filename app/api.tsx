@@ -1,4 +1,5 @@
 ﻿"use client";
+import { accountName } from "./labels";
 import { Skeleton } from "./ui/skeleton";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
@@ -132,7 +133,7 @@ export const date = (s: string) =>
 export const dashboard = (role: string) =>
   "/dashboard/" + (role === "user" ? "patient" : role);
 export function hasDemoAlias(u: { role: string; name: string }) {
-  return u.role === "user" && /^Demo patient [a-f0-9]{6}$/i.test(u.name);
+  return accountName(u.name) !== u.name;
 }
 
 export const roles: Record<string, string> = {

@@ -186,7 +186,7 @@ export function Video({
         <>
           <p>
             Direct video shares network information with the other participant.
-            Use synthetic demo information only.
+            Keep personal health information private.
           </p>
           <button
             onClick={() => {

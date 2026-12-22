@@ -109,7 +109,7 @@ try {
     await p.getByText("Review consultation").waitFor();
     await p.goto(process.env.WEB + "/dashboard/patient");
     await p.reload();
-    await p.getByText("Welcome, Demo Patient").waitFor();
+    await p.getByText("Your care overview").waitFor();
     assert.ok(
       await p.evaluate(() =>
         document.documentElement.classList.contains("dark"),

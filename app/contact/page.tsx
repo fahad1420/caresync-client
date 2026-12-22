@@ -20,7 +20,7 @@ export default function Contact() {
       <div className="card stack">
         <h1 className="text-3xl">Contact support</h1>
         <p>
-          For booking or payment issues, send a demo ticket below. Use fictional
+          For booking or payment issues, send a support request below. Use fictional
           details only. CareSync has no staffed phone line.
         </p>
         <aside>
@@ -31,7 +31,7 @@ export default function Contact() {
             Government health advice: <a href="tel:16263">16263</a>
           </p>
           These public services are independent of CareSync. Do not call them to
-          test the demo.
+          test this site.
         </aside>
         <Form
           label="Send ticket"

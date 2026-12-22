@@ -1,11 +1,12 @@
 ﻿"use client";
+import { clinicName } from "./labels";
 import { Load } from "./api";
 import { Hospital, HeartPulse } from "lucide-react";
 export function Directory({ clinics = false, standalone = false }: { clinics?: boolean; standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";
   return (
     <section className="stack">
-      <Heading>{clinics ? "Clinics in this demo" : "Explore departments"}</Heading>
+      <Heading>{clinics ? "Browse clinics" : "Explore departments"}</Heading>
       <Load path={clinics ? "clinics" : "departments"}>
         {(items) => (
           <div className="tiles">
@@ -17,11 +18,11 @@ export function Directory({ clinics = false, standalone = false }: { clinics?: b
                   "/doctors?" +
                   (clinics ? "search" : "department") +
                   "=" +
-                  encodeURIComponent(item.name)
+                  encodeURIComponent(clinics ? clinicName(item.name) : item.name)
                 }
               >
                 {clinics ? <Hospital /> : <HeartPulse />}
-                {item.name} ↗
+                {clinics ? clinicName(item.name) : item.name} ↗
               </a>
             ))}
           </div>

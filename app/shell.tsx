@@ -109,7 +109,7 @@ function Header() {
                 <small>{roles[u.role]}</small>
               </summary>
               <div className="card stack menu">
-                <strong>{u.name}</strong>
+                {!hasDemoAlias(u) && <strong>{u.name}</strong>}
                 <a href={dashboard(u.role)}>Dashboard</a>
                 <a href={dashboard(u.role) + "#appointments"}>
                   {u.role === "operator" ? "Schedule queue" : "Appointments"}
@@ -191,7 +191,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <div className="legal">
             <b>© 2026 CareSync</b>
             <p>
-              Educational demo only. Profiles, clinics, ratings and patient
+              Profiles, clinics, ratings and patient
               stories are fictional. Photos are illustrative. No medical care is
               provided. For emergencies, call local emergency services.
             </p>

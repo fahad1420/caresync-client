@@ -19,7 +19,7 @@ export default function Page() {
             <div>
               <small>{roles[u.role]} dashboard</small>
             </div>
-            <h1>{hasDemoAlias(u) ? "Your care overview" : "Welcome, " + u.name}</h1>
+            <h1>{hasDemoAlias(u) ? (u.role === "admin" ? "Platform overview" : "Your care overview") : "Welcome, " + u.name}</h1>
             <div className="row">
               <a href="/profile">Profile settings</a>
               <a href="#appointments">Appointments</a>

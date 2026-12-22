@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="stack hero-copy">
-          <p className="text-sm font-semibold accent">CareSync Bangladesh · Booking demo</p>
+          <p className="text-sm font-semibold accent">CareSync Bangladesh</p>
           <h1>
             Find a specialist <span className="accent">near you.</span>
           </h1>
@@ -46,7 +46,6 @@ export default function Home() {
           <h2>Featured specialists</h2>
           <a href="/doctors">View all →</a>
         </div>
-        <p>The specialists and ratings in this demo are fictional.</p>
         <Load path="doctors?limit=3">{(v) => <Cards items={v.items} />}</Load>
       </section>
       <Directory />
@@ -103,7 +102,7 @@ export default function Home() {
         <h2>Common questions</h2>
         <details className="card faq">
           <summary>Can I book real medical care?</summary>
-          <p>No. This demo uses fictional doctors and test payments. It does not reserve a real appointment.</p>
+          <p>No. Doctor profiles and ratings are fictional. Test payments do not reserve a real visit.</p>
         </details>
         <details className="card faq">
           <summary>Where can I find my video call?</summary>

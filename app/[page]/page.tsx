@@ -59,7 +59,7 @@ export default async function Page({
               <a href="/doctors">Find a specialist →</a>
             </article>
             <article className="card">
-              <h2>About this demo</h2>
+              <h2>About CareSync</h2>
               <p>
                 This educational project uses fictional profiles and test
                 payments. Please use sample information only. No medical care is

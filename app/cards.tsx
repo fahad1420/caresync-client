@@ -1,4 +1,5 @@
 ﻿"use client";
+import { clinicName } from "./labels";
 import { BadgeCheck, Star } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -99,7 +100,7 @@ export function Cards({
             </div>
           </div>
           <p>
-            {d.clinic} · {d.city}
+            {clinicName(d.clinic)} · {d.city}
             <br />
             {d.qualifications} · {d.experience}
           </p>

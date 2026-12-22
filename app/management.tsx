@@ -1,4 +1,5 @@
 ﻿"use client";
+import { clinicName, accountName } from "./labels";
 import { Action, Load, Form, api, roles } from "./api";
 import { useState } from "react";
 function License({ id }: { id: string }) {
@@ -13,7 +14,7 @@ function License({ id }: { id: string }) {
           {(v) => (
             <img
               className="w-full max-w-xs"
-              alt="Private demo license"
+              alt="Private license document"
               src={v.license}
             />
           )}
@@ -51,7 +52,7 @@ export function Management({ id }: { id: string }) {
                 {d.name} · {d.department} · {d.verification}
               </summary>
               <p>
-                {d.registration} · {d.qualifications} · {d.clinic}
+                {d.registration} · {d.qualifications} · {clinicName(d.clinic)}
               </p>
               <div className="row">
                 {d.hasLicense ? (
@@ -76,7 +77,7 @@ export function Management({ id }: { id: string }) {
           {v.users.map((u: any) => (
             <details className="card" key={u.id}>
               <summary>
-                {u.name} · {roles[u.role]} {u.suspended ? "Suspended" : ""}
+                {accountName(u.name)} · {roles[u.role]} {u.suspended ? "Suspended" : ""}
               </summary>
               <p>{u.email}</p>
               {id !== u.id && (
@@ -116,7 +117,7 @@ export function Management({ id }: { id: string }) {
                   list.map((entry: any) => (
                     <Action
                       key={entry.id}
-                      label={"Remove " + entry.name}
+                      label={"Remove " + (action === "clinics" ? clinicName(entry.name) : entry.name)}
                       path="admin/manage"
                       data={{ action, id: entry.id }}
                     />

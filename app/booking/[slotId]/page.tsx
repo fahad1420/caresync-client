@@ -1,4 +1,5 @@
 ﻿"use client";
+import { clinicName } from "../../labels";
 import { useParams } from "next/navigation";
 import { Private } from "../../access";
 import { Load, date, Form, api } from "../../api";
@@ -13,7 +14,7 @@ export default function Page() {
             {(s) => (
               <>
                 <h3>
-                  {s.doctorName} · {s.clinic}
+                  {s.doctorName} · {clinicName(s.clinic)}
                 </h3>
                 <p>
                   {date(s.start)} · {s.mode} · ৳{s.fee}

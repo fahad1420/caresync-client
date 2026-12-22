@@ -95,7 +95,7 @@ export function Access({ signup = false }: { signup?: boolean }) {
   return (
     <section className="card stack max-w-md">
       <h1>{signup ? "Create an account" : "Welcome back"}</h1>
-      <p>Demo only. Use fictional information.</p>
+      <p>Use fictional details to protect your privacy.</p>
       <form
         className="stack"
         onSubmit={handleSubmit((d) => send(signup ? "register" : "login", d))}

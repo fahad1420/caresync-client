@@ -71,7 +71,7 @@ function Recommendations({ reply, b }: { reply: Reply; b: boolean }) {
           <p>
             {b
               ? "অনুমোদিত কাল্পনিক প্রোফাইল · পরবর্তী খালি সময়"
-              : "Approved demo profiles · Next open slots"}
+              : "Next available appointments"}
           </p>
           {reply.items.map((d) => (
             <article key={d.id} className={styles.doctor}>

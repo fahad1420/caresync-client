@@ -8,6 +8,9 @@ function Results() {
     p = Object.fromEntries(params),
     query = new URLSearchParams(params);
   for (const [k, v] of params) if (!v) query.delete(k);
+  // Seeded clinic records retain their original search keys.
+  if (p.search && /^(Dhaka|Sylhet) Medical Centre$/i.test(p.search))
+    query.set("search", p.search.replace(/ Medical Centre$/i, " Demo Centre"));
   const drawer = useRef<HTMLDialogElement>(null);
   const filters = (
     <form className="tiles mt-4">

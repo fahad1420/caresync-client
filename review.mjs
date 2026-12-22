@@ -183,7 +183,7 @@ export async function review(browser, password, client) {
           }), "Account alignment at " + width);
         }
         await trigger.click();
-        await page.getByText("Demo patient abc123", { exact: true }).waitFor();
+        assert.equal(await page.getByText("Demo patient abc123", { exact: true }).count(), 0);
         await page.unroute(pattern);
         await inspect("/profile", "Profile settings");
         await inspect("/booking/" + s.id, "Reserve & continue");
