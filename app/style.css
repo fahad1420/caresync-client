@@ -175,11 +175,9 @@ dialog {
 }
 .search {
   display: grid;
-  grid-template-columns: 1.4fr 1fr auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
   padding: 12px;
-  position: relative;
-  margin-right: -24%;
-  z-index: 1;
+  min-width: 0;
   box-shadow: 0 14px 35px #00363514;
 }
 summary {
@@ -207,6 +205,14 @@ footer {
   border-top: 1px solid var(--line);
   padding: 40px 0;
   margin-top: 80px;
+}
+@media (min-width: 851px) and (max-width: 1199px) {
+  .search {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .search input:first-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 850px) {
   .hero {
@@ -491,4 +497,25 @@ html.dark button.soft:disabled {
 @keyframes hero-enter {
   from { transform: translateY(10px); }
   to { transform: translateY(0); }
+}
+
+header .account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.account-trigger > :not(.account-label) {
+  flex: none;
+}
+.account-trigger small {
+  padding: 5px 8px;
+}
+.account-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header .menu strong {
+  overflow-wrap: anywhere;
 }

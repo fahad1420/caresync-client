@@ -83,6 +83,16 @@ export async function review(browser, password, client) {
           )
         )
           problems.add(path + " overflow " + width);
+        if (path === "/") {
+          const separated = await page.evaluate(() => {
+            const photo = document.querySelector(".hero img").getBoundingClientRect();
+            return [...document.querySelectorAll(".hero form, .hero form button, .hero input")].every(el => {
+              const box = el.getBoundingClientRect();
+              return box.right <= photo.left || box.bottom <= photo.top;
+            });
+          });
+          if (!separated) problems.add("Hero search overlaps image at " + width);
+        }
       }
       const result = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -152,6 +162,29 @@ export async function review(browser, password, client) {
       await page.reload();
       await page.getByText(ready).first().waitFor();
       if (role === "patient") {
+        // Exercise the anonymized Google display name without touching account data.
+        const pattern = "**/api/me?optional=1";
+        await page.route(pattern, async route => {
+          const response = await route.fetch();
+          const user = await response.json();
+          await route.fulfill({ response, json: { ...user, name: "Demo patient abc123" } });
+        });
+        await page.reload();
+        await page.getByRole("heading", { name: "Your care overview" }).waitFor();
+        const trigger = page.locator(".account-trigger");
+        assert.equal(await trigger.locator(".account-label").innerText(), "My account");
+        for (const width of [320, 375, 390, 768, 1024, 1280, 1440, 1920]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.ok(await trigger.evaluate(el => {
+            const badge = el.querySelector("small").getBoundingClientRect();
+            const label = el.querySelector(".account-label").getBoundingClientRect();
+            return Math.abs(badge.y + badge.height / 2 - label.y - label.height / 2) < 2 &&
+              badge.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
+          }), "Account alignment at " + width);
+        }
+        await trigger.click();
+        await page.getByText("Demo patient abc123", { exact: true }).waitFor();
+        await page.unroute(pattern);
         await inspect("/profile", "Profile settings");
         await inspect("/booking/" + s.id, "Reserve & continue");
       }

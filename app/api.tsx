@@ -131,6 +131,10 @@ export const date = (s: string) =>
   }) + " Dhaka";
 export const dashboard = (role: string) =>
   "/dashboard/" + (role === "user" ? "patient" : role);
+export function hasDemoAlias(u: { role: string; name: string }) {
+  return u.role === "user" && /^Demo patient [a-f0-9]{6}$/i.test(u.name);
+}
+
 export const roles: Record<string, string> = {
   user: "Patient",
   operator: "Doctor/Operator",

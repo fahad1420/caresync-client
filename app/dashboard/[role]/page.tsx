@@ -1,6 +1,6 @@
 ﻿"use client";
 import { Private } from "../../access";
-import { roles, Load } from "../../api";
+import { roles, Load, hasDemoAlias } from "../../api";
 import { Management } from "../../management";
 import { Schedule } from "../../schedule";
 import { Visits } from "../../visits";
@@ -19,7 +19,7 @@ export default function Page() {
             <div>
               <small>{roles[u.role]} dashboard</small>
             </div>
-            <h1>Welcome, {u.name}</h1>
+            <h1>{hasDemoAlias(u) ? "Your care overview" : "Welcome, " + u.name}</h1>
             <div className="row">
               <a href="/profile">Profile settings</a>
               <a href="#appointments">Appointments</a>

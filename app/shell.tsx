@@ -1,10 +1,10 @@
 "use client";
-import { Activity, Moon, Sun, Menu } from "lucide-react";
+import { Activity, Moon, Sun, Menu, UserRound } from "lucide-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster, toast } from "sonner";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { api, useData, roles, dashboard } from "./api";
+import { api, useData, roles, dashboard, hasDemoAlias } from "./api";
 const logo = (
   <a href="/" className="logo">
     <Activity size={35} className="accent" />
@@ -89,7 +89,7 @@ function Header() {
             <span role="status">Checking session...</span>
           ) : u ? (
             <details name="navigation">
-              <summary>
+              <summary className="account-trigger">
                 {u.avatar ? (
                   <img
                     alt=""
@@ -102,12 +102,14 @@ function Header() {
                     aria-hidden="true"
                     className="inline-grid size-8 place-items-center rounded-full bg-[var(--tint)] text-[var(--accent)]"
                   >
-                    {u.name.slice(0, 1).toUpperCase()}
+                    {hasDemoAlias(u) ? <UserRound size={18} /> : u.name.slice(0, 1).toUpperCase()}
                   </span>
                 )}{" "}
-                {u.name} <small>{roles[u.role]}</small>
+                <span className="account-label">{hasDemoAlias(u) ? "My account" : u.name}</span>
+                <small>{roles[u.role]}</small>
               </summary>
               <div className="card stack menu">
+                <strong>{u.name}</strong>
                 <a href={dashboard(u.role)}>Dashboard</a>
                 <a href={dashboard(u.role) + "#appointments"}>
                   {u.role === "operator" ? "Schedule queue" : "Appointments"}
