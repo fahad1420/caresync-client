@@ -5,7 +5,7 @@ export function Directory({ clinics = false, standalone = false }: { clinics?: b
   const Heading = standalone ? "h1" : "h2";
   return (
     <section className="stack">
-      <Heading>{clinics ? "Demo medical centers" : "Explore departments"}</Heading>
+      <Heading>{clinics ? "Clinics in this demo" : "Explore departments"}</Heading>
       <Load path={clinics ? "clinics" : "departments"}>
         {(items) => (
           <div className="tiles">
@@ -38,20 +38,20 @@ export function Steps({ standalone = false }: { standalone?: boolean }) {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           "Find a doctor",
-          "Pick a slot",
-          "Pay instantly",
-          "Get a consultation",
+          "Choose a time",
+          "Confirm payment",
+          "Attend your visit",
         ].map((s, i) => (
-          <article className="card" key={s}>
+          <article className="card visit-step" key={s}>
             <p>0{i + 1}</p>
             <h3>{s}</h3>
             <p>
               {
                 [
                   "Compare specialties, fees and locations.",
-                  "Choose a time in the Dhaka time zone.",
-                  "Finish sandbox checkout within ten minutes.",
-                  "Check your dashboard for consultation details.",
+                  "Pick a clinic or video visit. Times are shown in Dhaka time.",
+                  "Complete Stripe test checkout within ten minutes to keep your slot.",
+                  "Open your appointment for the clinic details or the video link.",
                 ][i]
               }
             </p>

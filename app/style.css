@@ -519,3 +519,24 @@ header .account-trigger {
 header .menu strong {
   overflow-wrap: anywhere;
 }
+
+.visit-step h3 {
+  margin: 6px 0 10px;
+}
+.visit-step > p:first-child {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.about-cards h2 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+.about-cards a {
+  display: inline-block;
+  margin-top: 12px;
+}
+.faq[open] p {
+  margin-top: 10px;
+  max-width: 68ch;
+}

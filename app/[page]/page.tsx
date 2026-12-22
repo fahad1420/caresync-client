@@ -22,11 +22,9 @@ export default async function Page({
         <section>
           <h1>About CareSync</h1>
           <p>
-            Our mission is to help people in Bangladesh compare fees and find a
-            suitable appointment before they travel. Our goal is to keep
-            in-person and video visits, notes and receipts together.
+            CareSync helps people in Bangladesh check a specialist’s fee and availability before travelling to a clinic. Patients can also book a video visit and find their notes and receipts in the same dashboard.
           </p>
-          <div className="tiles mt-6">
+          <div className="tiles mt-6 about-cards">
             <article className="card">
               <h2>Clinical standards</h2>
               <p>
