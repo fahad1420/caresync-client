@@ -46,7 +46,7 @@ function Links() {
         aria-current={current === "/ai-assistant" ? "page" : undefined}
         href="/ai-assistant"
       >
-        AI Assistant
+        CareSync Assistant
       </a>
     </>
   );
@@ -176,7 +176,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <a href="/doctors">Specialists</a>
               <a href="/departments">Departments</a>
               <a href="/clinics">Clinics</a>
-              <a href="/ai-assistant">AI assistant</a>
+              <a href="/ai-assistant">CareSync Assistant</a>
             </div>
             <div>
               <h3>Help and information</h3>

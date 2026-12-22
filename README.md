@@ -56,6 +56,10 @@ Vercel uses the Next.js preset. Set `API` to the Render origin without a trailin
 
 Gemini, ImgBB and Stripe credentials belong only on the [server](https://github.com/fahad1420/caresync-server#configuration). AI suggestions are for navigating the demo, not diagnosis.
 
+## CareSync Assistant
+
+Open [CareSync Assistant](https://caresync-specialists.vercel.app/ai-assistant) and check the consent box. Enter sends a question and Shift+Enter adds a line. New Conversation clears the chat and resets consent. Specialist cards link to a profile and the listed appointment slot. Availability is checked again when booking.
+
 ## Assignment-10_CAT_0001
 
 | Technical challenge | Implementation |
